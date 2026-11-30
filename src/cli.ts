@@ -104,9 +104,45 @@ async function handleWebhookCommand(args: string[]) {
   }
 }
 
+import { defaultQuotaManager } from "./security/quota.js";
+
 async function runCli() {
   const args = process.argv.slice(2);
   const command = args[0];
+
+  // Parse token / license flags
+  if (args.includes("--token")) {
+    const tokenIdx = args.indexOf("--token");
+    if (tokenIdx !== -1 && args[tokenIdx + 1]) {
+      process.env.APIFY_TOKEN = args[tokenIdx + 1];
+    }
+  }
+
+  if (args.includes("--key")) {
+    const keyIdx = args.indexOf("--key");
+    if (keyIdx !== -1 && args[keyIdx + 1]) {
+      process.env.MCP_PRO_KEY = args[keyIdx + 1];
+    }
+  }
+
+  if (command === "quota" || args.includes("--quota")) {
+    const status = defaultQuotaManager.getQuotaStatus();
+    console.log(`\n======================================================`);
+    console.log(` 📊 MCP TECHNICAL VERIFICATION - QUOTA & TIER STATUS`);
+    console.log(`======================================================`);
+    console.log(` Active Tier:     ${status.tier.toUpperCase()}`);
+    console.log(` Pro / Paid:      ${status.isPro ? "✅ YES (Unlimited)" : "❌ NO (Community Free Tier)"}`);
+    console.log(` Today's Usage:   ${status.usageToday} check(s)`);
+    console.log(` Remaining Today: ${status.isPro ? "Unlimited" : status.remainingToday + " check(s)"}`);
+    if (!status.isPro) {
+      console.log(`\n💡 To unlock unlimited checks and all 7 Pro security tools:`);
+      console.log(`   Run with: npx mcp-technical-verification --token <APIFY_TOKEN>`);
+      console.log(`   Or set:   export APIFY_TOKEN=<your_apify_token>`);
+      console.log(`   Upgrade:  https://apify.com/meanusarcanus/mcp-technical-verification`);
+    }
+    console.log(`======================================================\n`);
+    return;
+  }
 
   if (command === "verify") {
     await handleVerifyCommand(args);

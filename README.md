@@ -178,6 +178,23 @@ npx -y @smithery/cli install @meanusarcanus/mcp-technical-verification
 ```
 
 ### 2. Claude Desktop (`claude_desktop_config.json`)
+
+**Option A: Local Stdio Runner (Free Trial & Pro with Token)**
+```json
+{
+  "mcpServers": {
+    "technical-verification": {
+      "command": "npx",
+      "args": ["-y", "mcp-technical-verification"],
+      "env": {
+        "APIFY_TOKEN": "<OPTIONAL_APIFY_API_TOKEN_FOR_UNLIMITED_PRO>"
+      }
+    }
+  }
+}
+```
+
+**Option B: Hosted Apify Standby Server (Zero Local Dependency)**
 ```json
 {
   "mcpServers": {
@@ -192,14 +209,31 @@ npx -y @smithery/cli install @meanusarcanus/mcp-technical-verification
 ```
 
 ### 3. Cursor IDE / Windsurf / Cline
-Configure a remote MCP server with Streamable HTTP:
-- **Server URL:** `https://meanusarcanus--mcp-technical-verification.apify.actor/mcp`
-- **Transport:** Streamable HTTP (Stateless)
-- **Headers:** `{"Authorization": "Bearer <YOUR_APIFY_API_TOKEN>"}`
+Configure in Cursor Settings -> Features -> MCP:
+- **Type:** `command`
+- **Command:** `npx -y mcp-technical-verification` (add `--token <APIFY_TOKEN>` to unlock Pro)
 
 ### 4. Autonomous Web3 Agents (x402 Base USDC Micropayments)
 Autonomous agents can transact trustlessly on Base using the x402 protocol without needing an Apify account:
 See [Autonomous Agent Verification Hook](examples/agent-verification-hook.md) for full setup.
+
+---
+
+## 💎 Tiers & Freemium Quota Policy
+
+| Feature | Community Free Tier | Pro / Cloud Tier |
+|---|---|---|
+| **Daily Quota** | **10 checks / day** | **Unlimited** |
+| **Pricing** | **$0.00 (Free)** | **Pay-Per-Event ($0.001 - $0.005)** |
+| **Basic DNS (SPF/DMARC/MX)** | ✅ Included | ✅ Included |
+| **SSL/TLS Certificate Inspection** | ✅ Included | ✅ Included |
+| **HTTP Webhook Probe** | ✅ Included | ✅ Included |
+| **DNSBL Spam Blacklists (10+ lists)** | 🔒 Requires Pro | ✅ Included |
+| **Subdomain Takeover Vulnerability Scan** | 🔒 Requires Pro | ✅ Included |
+| **AI Crawler Firewall (robots.txt)** | 🔒 Requires Pro | ✅ Included |
+| **Composite Infrastructure Health Score** | 🔒 Requires Pro | ✅ Included |
+| **Activation** | Default on `npx` | Add `APIFY_TOKEN` or x402 Base USDC |
+
 
 ---
 

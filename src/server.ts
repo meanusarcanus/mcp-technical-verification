@@ -7,9 +7,11 @@ import { checkDnsblSpamBlacklists } from "./tools/dnsblCheck.js";
 import { auditAiCrawlerFirewall } from "./tools/aiFirewallAudit.js";
 import { detectSubdomainTakeover } from "./tools/subdomainTakeover.js";
 import { auditCompleteInfrastructureHealth } from "./tools/compositeHealth.js";
+import { defaultQuotaManager } from "./security/quota.js";
 
 /**
  * Creates and configures an MCP server instance with 7 deterministic verification tools.
+ * Includes Freemium Quota Enforcer: 10 free checks/day locally, Pro tools require Apify token or x402 Base USDC.
  * Every tool description contains exact protocol keywords and explicit conditional routing triggers ("Use whenever...").
  */
 export function createVerificationMcpServer(): McpServer {
@@ -44,6 +46,17 @@ export function createVerificationMcpServer(): McpServer {
         .describe("Include full raw DNS strings and complete MX records in output.")
     },
     async (args) => {
+      const quota = defaultQuotaManager.checkAndIncrement("audit_domain_email_security");
+      if (!quota.allowed) {
+        return {
+          content: [
+            {
+              type: "text",
+              text: JSON.stringify(quota.upgradeNotice, null, 2)
+            }
+          ]
+        };
+      }
       try {
         const result = await auditDomainEmailSecurity({
           domain: args.domain,
@@ -100,6 +113,17 @@ export function createVerificationMcpServer(): McpServer {
         .describe("Include full raw certificate chain details and issuer objects.")
     },
     async (args) => {
+      const quota = defaultQuotaManager.checkAndIncrement("inspect_ssl_certificate");
+      if (!quota.allowed) {
+        return {
+          content: [
+            {
+              type: "text",
+              text: JSON.stringify(quota.upgradeNotice, null, 2)
+            }
+          ]
+        };
+      }
       try {
         const result = await inspectSslCertificate({
           hostname: args.hostname,
@@ -157,6 +181,17 @@ export function createVerificationMcpServer(): McpServer {
         .describe("Include all response headers and partial body snippet.")
     },
     async (args) => {
+      const quota = defaultQuotaManager.checkAndIncrement("verify_webhook_endpoint");
+      if (!quota.allowed) {
+        return {
+          content: [
+            {
+              type: "text",
+              text: JSON.stringify(quota.upgradeNotice, null, 2)
+            }
+          ]
+        };
+      }
       try {
         const result = await verifyWebhookEndpoint({
           url: args.url,
@@ -208,6 +243,17 @@ export function createVerificationMcpServer(): McpServer {
         .describe("Include full details of all queried blacklists including clean passes.")
     },
     async (args) => {
+      const quota = defaultQuotaManager.checkAndIncrement("check_dnsbl_spam_blacklists");
+      if (!quota.allowed) {
+        return {
+          content: [
+            {
+              type: "text",
+              text: JSON.stringify(quota.upgradeNotice, null, 2)
+            }
+          ]
+        };
+      }
       try {
         const result = await checkDnsblSpamBlacklists({
           target: args.target,
@@ -258,6 +304,17 @@ export function createVerificationMcpServer(): McpServer {
         .describe("Include bot-by-bot permission breakdown and raw snippet.")
     },
     async (args) => {
+      const quota = defaultQuotaManager.checkAndIncrement("audit_ai_crawler_firewall");
+      if (!quota.allowed) {
+        return {
+          content: [
+            {
+              type: "text",
+              text: JSON.stringify(quota.upgradeNotice, null, 2)
+            }
+          ]
+        };
+      }
       try {
         const result = await auditAiCrawlerFirewall({
           domain: args.domain,
@@ -308,6 +365,17 @@ export function createVerificationMcpServer(): McpServer {
         .describe("Include verbose DNS resolution details.")
     },
     async (args) => {
+      const quota = defaultQuotaManager.checkAndIncrement("detect_subdomain_takeover");
+      if (!quota.allowed) {
+        return {
+          content: [
+            {
+              type: "text",
+              text: JSON.stringify(quota.upgradeNotice, null, 2)
+            }
+          ]
+        };
+      }
       try {
         const result = await detectSubdomainTakeover({
           domain: args.domain,
@@ -367,6 +435,17 @@ export function createVerificationMcpServer(): McpServer {
         .describe("Include full underlying tool sub-results.")
     },
     async (args) => {
+      const quota = defaultQuotaManager.checkAndIncrement("audit_complete_infrastructure_health");
+      if (!quota.allowed) {
+        return {
+          content: [
+            {
+              type: "text",
+              text: JSON.stringify(quota.upgradeNotice, null, 2)
+            }
+          ]
+        };
+      }
       try {
         const result = await auditCompleteInfrastructureHealth({
           domain: args.domain,
