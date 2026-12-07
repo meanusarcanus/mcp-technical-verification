@@ -118,12 +118,18 @@ export async function checkDnsblSpamBlacklists(
       const resolvePromise = dns.resolve4(lookupHost);
       const res = await Promise.race([resolvePromise, timeoutPromise]);
       if (res && Array.isArray(res) && res.length > 0) {
-        return {
-          zone: zoneConfig.name,
-          listed: true,
-          returnCode: res[0],
-          description: `Listed in ${zoneConfig.name} (${res[0]})`
-        };
+        // Valid DNSBL listings return 127.0.0.0/8, excluding 127.255.255.0/24 (resolver error / query-refused codes e.g. Spamhaus open resolver notice)
+        const validListings = res.filter(
+          (code) => code.startsWith("127.") && !code.startsWith("127.255.255.")
+        );
+        if (validListings.length > 0) {
+          return {
+            zone: zoneConfig.name,
+            listed: true,
+            returnCode: validListings[0],
+            description: `Listed in ${zoneConfig.name} (${validListings[0]})`
+          };
+        }
       }
       return { zone: zoneConfig.name, listed: false };
     } catch {
