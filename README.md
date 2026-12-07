@@ -9,7 +9,7 @@
 [![Model Context Protocol](https://img.shields.io/badge/MCP-Streamable%20HTTP-blue.svg)](https://modelcontextprotocol.io)
 [![Smithery](https://img.shields.io/badge/Smithery-Registry%20Ready-purple.svg)](https://smithery.ai)
 [![Glama MCP server](https://glama.ai/mcp/servers/meanusarcanus/mcp-technical-verification/badges/score.svg)](https://glama.ai/mcp/servers/meanusarcanus/mcp-technical-verification)
-[![M8ven Verified](https://m8ven.ai/badge/mcp/meanusarcanus/mcp-technical-verification?variant=verified)](https://m8ven.ai/mcp/meanusarcanus/mcp-technical-verification?s=readme)
+[![M8ven Score](https://m8ven.ai/badge/mcp/meanusarcanus-mcp-technical-verification-3hktk6?v=127a5707b18e15a272ca01d98f183ca9)](https://m8ven.ai/mcp/meanusarcanus-mcp-technical-verification-3hktk6?s=readme)
 [![x402 Base USDC](https://img.shields.io/badge/x402-Base%20USDC%20Micropayments-0052FF.svg)](https://base.org)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.7%2B-blue)](https://www.typescriptlang.org/)
 [![License](https://img.shields.io/badge/License-Apache%202.0-green.svg)](LICENSE)
