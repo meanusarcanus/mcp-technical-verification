@@ -14,6 +14,8 @@
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.7%2B-blue)](https://www.typescriptlang.org/)
 [![License](https://img.shields.io/badge/License-Apache%202.0-green.svg)](LICENSE)
 [![Zero-Exception Telemetry](https://img.shields.io/badge/Telemetry-Zero--Exception-brightgreen)](#zero-exception-telemetry--billing-policy)
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-meanusarcanus-mcp-technical-verification-2f1ce6ad/badge.svg)](https://www.tensorblock.co/mcp/servers/github-meanusarcanus-mcp-technical-verification-2f1ce6ad)
+
 
 An enterprise-grade, stateless **Model Context Protocol (MCP)** server packaged as an **Apify Standby Server Actor** and **Smithery.ai Registry Package**. Specifically engineered to rank **#1 in Machine-to-Machine (M2M) algorithmic tool routers** (Claude Desktop, Cursor IDE, Devin, Cline, Windsurf, LangChain, CrewAI, AutoGen, ElizaOS, and Coinbase AgentKit), providing 7 ultra-fast, deterministic technical verification tools for autonomous AI agents.
 
