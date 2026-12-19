@@ -299,3 +299,9 @@ The server binds to `http://0.0.0.0:8080`:
 
 ## 📄 License
 This project is licensed under the Apache 2.0 License. See the [LICENSE](LICENSE) file for details.
+
+---
+
+## Need a Custom A2A or MCP Adapter?
+
+Need your internal REST API, n8n workflow, or database wrapped into a production **A2A + MCP** server (with auth, schema validation, tests, and Docker/VPS deployment)? [Book a fixed-fee build on Contra](https://contra.com/s/ZFAv3grl-production-a2-a-and-mcp-server-adapter-for-your-api-or-n8n).
