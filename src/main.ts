@@ -11,6 +11,7 @@ import { auditAiCrawlerFirewall } from "./tools/aiFirewallAudit.js";
 import { detectSubdomainTakeover } from "./tools/subdomainTakeover.js";
 import { auditCompleteInfrastructureHealth } from "./tools/compositeHealth.js";
 import { createX402Middleware } from "./security/x402.js";
+import { buildA2AAgentCard, handleA2ARequest } from "./a2a.js";
 
 export function createExpressApp() {
   const app = express();
@@ -41,13 +42,29 @@ export function createExpressApp() {
     res.status(200).json({
       name: "Deterministic Technical Verification MCP Server",
       mcpEndpoint: "/mcp",
+      a2aEndpoint: "/a2a",
+      agentCard: "/.well-known/agent.json",
       healthEndpoint: "/health",
-      protocol: "Streamable HTTP (MCP)",
+      protocol: "Streamable HTTP (MCP) + A2A (JSON-RPC 2.0)",
       monetization: {
         web2: "Apify Pay-Per-Event (Bearer Token)",
         web3: "x402 Micropayments on Base (USDC)"
       }
     });
+  });
+
+  // Free A2A Agent Card discovery manifests
+  app.get("/.well-known/agent.json", (req, res) => {
+    const proto = req.headers["x-forwarded-proto"] || req.protocol || "http";
+    const host = req.headers.host;
+    const baseUrl = host ? `${proto}://${host}` : undefined;
+    res.status(200).json(buildA2AAgentCard(baseUrl));
+  });
+  app.get("/.well-known/agent-card.json", (req, res) => {
+    const proto = req.headers["x-forwarded-proto"] || req.protocol || "http";
+    const host = req.headers.host;
+    const baseUrl = host ? `${proto}://${host}` : undefined;
+    res.status(200).json(buildA2AAgentCard(baseUrl));
   });
 
   // Dual-channel billing & payment verification middleware (x402 + Apify Bearer)
@@ -105,6 +122,15 @@ export function createExpressApp() {
       },
       id: null
     });
+  });
+
+  // A2A JSON-RPC 2.0 endpoint (POST /a2a) - deterministic message/send & tasks/send
+  app.post("/a2a", async (req, res) => {
+    const proto = req.headers["x-forwarded-proto"] || req.protocol || "http";
+    const host = req.headers.host;
+    const baseUrl = host ? `${proto}://${host}` : undefined;
+    const result = await handleA2ARequest(req.body, baseUrl);
+    res.status(result.status).json(result.body);
   });
 
   return app;

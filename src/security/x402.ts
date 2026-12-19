@@ -284,8 +284,24 @@ export function createX402Middleware(options?: {
   const price = options?.defaultPriceUsdc || "0.002";
 
   return async (req: ExpressRequest, res: ExpressResponse, next: NextFunction) => {
-    // Health and status checks bypass payment
-    if (req.path === "/health" || req.path === "/") {
+    // Health, status, and A2A discovery checks bypass payment
+    if (
+      req.path === "/health" ||
+      req.path === "/" ||
+      req.path === "/.well-known/agent.json" ||
+      req.path === "/.well-known/agent-card.json"
+    ) {
+      return next();
+    }
+
+    // Free A2A discovery via JSON-RPC agent/getAuthenticatedExtendedCard
+    if (
+      req.path === "/a2a" &&
+      req.method === "POST" &&
+      req.body &&
+      typeof req.body === "object" &&
+      (req.body as { method?: unknown }).method === "agent/getAuthenticatedExtendedCard"
+    ) {
       return next();
     }
 
